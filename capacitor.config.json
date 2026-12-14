@@ -1,0 +1,8 @@
+{
+  "appId": "com.jizhang.app",
+  "appName": "日常记账",
+  "webDir": "src",
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "daily-ledger",
+  "version": "0.1.0",
+  "description": "日常记账 App v0.1 - 本地记账与月度统计",
+  "private": true,
+  "scripts": {
+    "build:android": "cap sync android && cap build android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Local Android SDK path
+android/local.properties
+
+# Gradle
+.gradle/
+**/build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated Capacitor web assets (produced by `npx cap sync`)
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/src/main/res/xml/config.xml
+
+# Logs
+*.log
+
+# Keep the prebuilt APK in releases/
+!releases/*.apk
