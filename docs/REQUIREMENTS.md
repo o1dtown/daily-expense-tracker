@@ -1,36 +1,36 @@
-# Requirements
+# 需求说明
 
-This document records the product requirements as they were agreed during development, in chronological order. Each version was confirmed with the product owner before implementation.
+本文档按时间顺序记录产品开发过程中逐步对齐确认的需求。每个版本在实现前都与需求方确认过。本次公开发布统一以 **v0.1.0** 作为首个版本，以下记录保留了迭代过程中的设计决策，便于追溯。
 
-## v0.11 (version metadata only)
+## v0.1.0（首次公开发布）
 
-Change the application version label to v0.11 everywhere it appears: the Settings → About row, the About dialog, the Android `versionName` (0.11), and `versionCode` (bumped 1 → 2 so upgrades install cleanly). No functional or data-structure changes.
+整合了开发迭代（v0.1 → v0.1.1 → v0.1.2）的全部成果，版本标识统一为 v0.1.0。
 
-## v0.1.2 (draft retention)
+## 草稿保留（原 v0.1.2）
 
-| ID | Requirement | Decision |
+| 编号 | 需求 | 决策 |
 | --- | --- | --- |
-| C01 | Leaving the entry screen and returning loses typed data. | Save amount, date, note, category, and type as a draft on leave (tab bar or back arrow); restore on return. |
-| C02 | Draft should survive app restarts. | Persist the draft in `localStorage` under an independent key, separate from records. |
-| C03 | Editing a record must not pollute the new-entry draft. | Edit mode never writes to the draft. |
-| C04 | After saving, the draft must reflect the cleared form. | Reset amount and note, keep date and category, and save that state as the draft. |
-| C05 | Deleted categories must not break draft restore. | Validate category IDs on restore; fall back to the first category. |
+| C01 | 退出「记一笔」再返回会丢失已填内容。 | 离开记账页（底部标签或顶部返回键）时把金额、日期、备注、分类、收支类型存为草稿，返回时自动恢复。 |
+| C02 | 草稿应在 App 重启后仍然存在。 | 草稿存入独立的 `localStorage` 键，与账目数据分离，不随备份导出。 |
+| C03 | 编辑已有记录不能污染新记录草稿。 | 编辑态永不写草稿。 |
+| C04 | 保存后草稿应反映已清空的表单。 | 清空金额和备注，保留日期和分类，并把该状态存为草稿。 |
+| C05 | 分类被删除不能导致草稿恢复失败。 | 恢复时校验分类 ID，失效则回退到第一个有效分类。 |
 
-## v0.1.1 (interaction fixes and categorization)
+## 交互修复与智能归类（原 v0.1.1）
 
-| ID | Requirement | Decision |
+| 编号 | 需求 | 决策 |
 | --- | --- | --- |
-| B01 | Saving returns to the home screen. | Stay on the entry screen, show "Entry saved", clear amount and note, keep date and category. |
-| B02 | Tapping a category resets the form. | Update only the category highlight; do not rebuild the form. Typed values and focus stay intact. |
-| B03 | Date resets to today. | Same root cause as B02; fixed together. |
-| B04 | Automatic categorization and inline custom categories. | Add an inline "New category" button; categorize via built-in keywords plus learned mappings from past manual choices, with manual override preserved. |
+| B01 | 保存后跳回首页。 | 停留在记账页，提示「录入成功」，清空金额和备注，保留日期和分类。 |
+| B02 | 点分类会重置表单。 | 只更新分类高亮，不重建表单，已填内容与输入焦点保持不变。 |
+| B03 | 日期自动恢复为今天。 | 与 B02 同一根因，一并修复。 |
+| B04 | 自动归类、自己添加类别。 | 分类栏加「＋ 新分类」按钮；用内置关键词词库 + 历史手动选择的学习映射自动归类，保留手动覆盖能力。 |
 
-## v0.1 (initial)
+## 初始需求（原 v0.1）
 
-| ID | Requirement | Decision |
+| 编号 | 需求 | 决策 |
 | --- | --- | --- |
-| F01 | Record monthly expenses. | Expense and income entries with amount, category, date, and note. |
-| F02 | Categorize spending. | Preset categories plus custom categories; separate sets for expenses and income. |
-| F03 | Monthly statistics. | Monthly totals and a category breakdown chart. |
-| F04 | Data longevity. | Local storage with JSON/CSV export and import. |
-| F05 | Delivery format. | Android APK, built from a single-file HTML app via Capacitor, fully offline. |
+| F01 | 记录每月开支。 | 支持支出与收入记录，含金额、分类、日期、备注。 |
+| F02 | 统计开支种类。 | 预设分类 + 自定义分类；支出与收入各有独立分类体系。 |
+| F03 | 月度统计。 | 月度收入/支出/结余汇总与分类占比图表。 |
+| F04 | 数据留存。 | 本地存储 + JSON/CSV 导出导入。 |
+| F05 | 交付形态。 | Android APK：单文件 HTML App 经 Capacitor 封装，完全离线。 |

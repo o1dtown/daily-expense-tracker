@@ -1,62 +1,152 @@
-# Daily Expense Tracker
+# 日常记账
 
-A lightweight, offline-first expense and income tracker for Android. Records daily transactions, groups them by month, and shows spending breakdowns by category. All data stays on the device — no account, no server, no network required.
+一款轻量、离线优先的 Android 记账 App。它帮你记录每一笔收入与支出，按月份汇总，并用图表展示钱花在了哪些分类上。所有数据只保存在手机本机，不需要注册账号、不需要联网、没有服务器。
 
-## Features
+当前版本：**v0.1.0**（首次公开发布）。
 
-- **Record transactions** — log expenses and income with amount, category, date, and an optional note.
-- **Smart categorization** — built-in keyword rules (e.g. "lunch" → Food) plus learned mappings from your own past choices. You can always override the suggestion manually.
-- **Custom categories** — create, rename, and delete categories for expenses and income separately; add a new category inline while recording.
-- **Monthly overview** — income, expense, and balance for any month, with a doughnut chart and sorted category breakdown.
-- **Transaction history** — browse entries grouped by date, edit or delete any record.
-- **Draft retention** — unfinished entries survive tab switches, app restarts, and being killed by the system.
-- **Backup & restore** — export/import full data as JSON, or export a CSV for spreadsheets.
+## 一、这个项目解决什么问题
 
-## Download
+很多人只想简单地记下每天花了多少、赚了多少，月底看看钱花在哪了。市面上不少记账工具要求登录、云端同步，甚至推送广告，既麻烦又担心隐私。
 
-The ready-to-install debug APK is in [`releases/日常记账_v0.11.apk`](releases/日常记账_v0.11.apk).
+「日常记账」只做一件事：**把记账这件事做简单、做私密**。
 
-- Package name: `com.jizhang.app`
-- Version: 0.11 (versionCode 2)
-- Minimum Android: 6.0 (API 23), target SDK 35
-- Install by opening the APK on your device. To upgrade an existing install, install over the top — do not uninstall, or local data will be lost.
+- **无需账号**：打开就能用，不收集任何个人信息。
+- **完全离线**：数据存在手机本机，不上传、不联网（Manifest 中的 `INTERNET` 权限只是 Capacitor WebView 加载本地页面所必需，不会发送任何数据）。
+- **月度清晰**：按月份看收入、支出、结余，以及支出分类占比。
+- **不怕丢**：支持导出 JSON 完整备份和 CSV 表格，随时导入恢复。
 
-> This is a debug-signed build. It installs and runs normally on a device. A release-signed build is needed for app-store submission.
+## 二、主要功能
 
-## Project layout
+| 功能 | 说明 |
+| --- | --- |
+| **记一笔** | 记录支出或收入，填写金额、分类、日期和可选备注；保存后停留在记账页并提示「录入成功」，可连续录入。 |
+| **智能归类** | 输入备注时按内置关键词词库自动选分类（如「午餐」→餐饮、「打车」→交通）；也会学习你手动选过的「备注 → 分类」习惯，之后优先采用。自动归类后可随时手动改，手动选择不会被自动覆盖。 |
+| **自定义分类** | 支出、收入各有独立分类，可在设置里新增、改名、删除；记账时也能点「＋ 新分类」现场添加并自动选中。 |
+| **草稿保留** | 填到一半的内容在切换页面、按返回键、甚至 App 被系统回收后重新打开时都会自动恢复，不会丢失。编辑已有记录不会污染新记录草稿。 |
+| **收支明细** | 按日期分组展示每笔账目，显示当日收支小计；点任意一笔可修改或删除。 |
+| **月度统计** | 按月查看收入、支出、结余；环形图展示支出构成，条形图列出各分类金额与占比（图表用 Canvas 手绘，离线可用）。 |
+| **数据备份** | 导出 JSON（完整数据，含分类与学习习惯）、导出 CSV（便于用表格软件查看）、从备份导入恢复、一键清空所有数据。 |
+| **关于** | 显示当前版本号 v0.1.0。 |
+
+**预置分类**
+- 支出：餐饮、交通、购物、居住、娱乐、医疗、教育、其他
+- 收入：工资、奖金、兼职、理财、其他
+
+## 三、安装方法
+
+1. 在本仓库 `releases/` 目录下载安装包 [`日常记账_v0.1.0.apk`](releases/日常记账_v0.1.0.apk)。
+2. 把 APK 传到 Android 手机（数据线、微信/QQ 传输均可），在手机上点击安装。
+3. 如果手机提示「允许安装未知来源应用」，按系统引导开启该权限后继续安装。
+
+**运行环境**
+- Android 6.0 及以上（最低 API 23，目标 API 35）。
+- 包名：`com.jizhang.app`。
+- 本版本为 **debug 签名**，可直接安装使用；上架应用商店需要另行生成正式签名包。
+
+**升级与数据**
+- 覆盖安装（不卸载）会保留本机已有的账目数据。
+- **卸载重装、在系统中清除数据、更换手机都会导致本机数据丢失**，请务必提前导出 JSON 备份。
+
+想从源码自己构建？见 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)。
+
+## 四、使用方法
+
+App 底部有四个标签页：
+
+1. **记一笔**：选择「支出」或「收入」→ 填金额 → 选分类（或写备注触发自动归类）→ 选日期 → 保存。保存后清空金额和备注、保留日期和分类，方便连续录入。
+2. **明细**：顶部可切换月份，查看当月收入、支出、结余和按日期分组的账目；点某笔可编辑或删除。
+3. **统计**：查看当月的支出构成环形图和分类明细条形图。
+4. **设置**：
+   - 分类管理：新增、改名、删除支出/收入分类；
+   - 数据备份：导出 JSON、导出 CSV、导入恢复；
+   - 关于：查看版本；清空所有数据（不可恢复，操作前会二次确认）。
+
+**小技巧**：备注写「午餐」「地铁」「房租」等常见词会自动选中对应分类；如果自动选错了，手动点一下正确分类即可，下次同样备注会优先用你选的那个。
+
+完整的原始需求见 [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)。
+
+## 五、输入输出示例
+
+**输入**：在「记一笔」页填写
+
+```
+类型：支出
+金额：35.50
+分类：餐饮（输入备注「午餐」后自动选中）
+日期：2026-12-14
+备注：午餐
+```
+
+点击「保存」，提示「录入成功」。
+
+**输出**：
+
+- 「明细」页当月汇总变为：`收入 ¥0.00 | 支出 ¥35.50 | 结余 -¥35.50`，并按 12 月 14 日分组列出这笔 `-¥35.50 餐饮 午餐`。
+- 「统计」页支出构成显示餐饮占 100%，环形图中心显示本月支出 `¥35.50`。
+
+**导出 CSV 示例**（设置 → 导出 CSV 表格，`记账明细_2026-12-14.csv`）：
+
+```
+类型,日期,分类,金额,备注
+支出,2026-12-14,餐饮,35.5,"午餐"
+```
+
+**导出 JSON 备份示例**（设置 → 导出 JSON 备份，`记账备份_2026-12-14.json`，节选）：
+
+```json
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "m1x2y3",
+      "type": "expense",
+      "amount": 35.5,
+      "category": "food",
+      "date": "2026-12-14",
+      "note": "午餐",
+      "createdAt": 1765650000000
+    }
+  ],
+  "categories": { "expense": [ ... ], "income": [ ... ] },
+  "learned": {
+    "expense": { "午餐": "food" },
+    "income": {}
+  }
+}
+```
+
+把这份 JSON 通过「设置 → 导入数据」选回 App，即可完整恢复账目、分类和学习习惯。
+
+## 六、项目结构
 
 ```
 .
-├── src/index.html          # App source (single-file HTML/CSS/JS, no frameworks)
-├── android/                # Capacitor Android project
-├── releases/               # Prebuilt APK
-├── docs/                   # Development and requirements notes
-├── package.json            # Capacitor dependencies
-└── capacitor.config.json   # App ID, name, web asset directory
+├── src/index.html              # App 全部源码（单文件 HTML/CSS/JS，无第三方库）
+├── android/                    # Capacitor Android 工程
+├── releases/                   # 预编译 APK
+│   └── 日常记账_v0.1.0.apk
+├── docs/
+│   ├── DEVELOPMENT.md          # 从源码构建说明
+│   └── REQUIREMENTS.md         # 原始需求说明
+├── package.json                # Capacitor 依赖
+├── capacitor.config.json       # 应用 ID / 名称 / Web 资源目录
+└── LICENSE                     # MIT 许可证
 ```
 
-## Tech stack
+## 七、技术栈
 
-| Layer | Choice |
+| 层次 | 选型 |
 | --- | --- |
-| UI | Plain HTML / CSS / JavaScript, single file, no external libraries |
-| Charts | Canvas 2D, drawn by hand (works offline) |
-| Storage | Browser `localStorage` (keys: `jizhang_v1` for data, `jizhang_draft_v1` for the draft) |
-| Native wrapper | Capacitor 7 |
-| Build | Gradle 8.11.1 + Android Gradle Plugin, JDK 21, compileSdk 35 |
+| 界面 | 原生 HTML / CSS / JavaScript，单文件，无外部框架 |
+| 图表 | Canvas 2D 手绘（离线可用） |
+| 存储 | 浏览器 `localStorage`（`jizhang_v1` 存账目，`jizhang_draft_v1` 存草稿） |
+| 原生封装 | Capacitor 7 |
+| 构建 | Gradle 8.11.1 + Android Gradle Plugin，JDK 21，compileSdk 35 |
 
-## Build from source
+## 八、隐私
 
-See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+所有数据仅保存在设备本机。App 不上传数据、不要求账号。`AndroidManifest.xml` 中的 `INTERNET` 权限是 Capacitor 的 WebView 通过 `http://localhost` 加载本地页面所必需的，删除会导致白屏；App 本身不会向任何地址发送数据。
 
-## Version history
-
-See [CHANGELOG.md](CHANGELOG.md).
-
-## Privacy
-
-All data is stored locally on the device. The app does not upload data or require an account. The manifest includes the `INTERNET` permission only because Capacitor's WebView loads local assets through `http://localhost` — no data is sent anywhere.
-
-## License
+## 九、许可证
 
 [MIT](LICENSE)

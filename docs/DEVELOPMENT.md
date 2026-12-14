@@ -1,34 +1,34 @@
-# Development
+# 从源码构建
 
-## Prerequisites
+## 环境要求
 
-- **JDK 21** — Capacitor 7 requires Java 21; JDK 17 fails with "invalid source release: 21".
-- **Android SDK** with `platform-tools`, `platforms;android-35`, and `build-tools;35.0.0`.
-- **Node.js + npm** — for Capacitor dependencies.
-- Android Studio is optional; Gradle can build from the command line.
+- **JDK 21** —— Capacitor 7 要求 Java 21；用 JDK 17 会报 "invalid source release: 21"。
+- **Android SDK** —— 需安装 `platform-tools`、`platforms;android-35`、`build-tools;35.0.0`。
+- **Node.js + npm** —— 用于安装 Capacitor 依赖。
+- Android Studio 可选；用命令行 Gradle 即可完成构建。
 
-## Setup
+## 配置步骤
 
 ```bash
 npm install
 npx cap sync android
 ```
 
-`cap sync` copies `src/` into `android/app/src/main/assets/public/` and generates the Capacitor config files. Those generated files are intentionally not committed.
+`cap sync` 会把 `src/` 复制到 `android/app/src/main/assets/public/`，并生成 Capacitor 配置文件。这些生成的文件按约定不提交到仓库。
 
-Create `android/local.properties` with your SDK path (this file is gitignored):
-
-```
-sdk.dir=/path/to/android-sdk
-```
-
-On Windows, use escaped backslashes or forward slashes:
+新建 `android/local.properties`，写入本机 SDK 路径（该文件已被 gitignore 忽略）：
 
 ```
-sdk.dir=D:\\path\\to\\android-sdk
+sdk.dir=/你的/Android/Sdk/路径
 ```
 
-## Build
+Windows 下用正斜杠或转义后的反斜杠，例如（路径按你本机实际情况填写）：
+
+```
+sdk.dir=D:/你的/Sdk/目录
+```
+
+## 构建
 
 ```bash
 cd android
@@ -36,22 +36,22 @@ cd android
 gradlew.bat assembleDebug    # Windows
 ```
 
-Output: `android/app/build/outputs/apk/debug/app-debug.apk`.
+产物路径：`android/app/build/outputs/apk/debug/app-debug.apk`。
 
-## Notes on this repository
+## 本仓库说明
 
-- `gradle-wrapper.properties` points at the official Gradle 8.11.1 distribution. If you are offline, pre-download the zip and change `distributionUrl` to a local `file:///` URL.
-- `gradle.properties` sets `android.overridePathCheck=true` so the project builds even when checked out under a non-ASCII path.
-- The app is fully offline. The `INTERNET` permission in `AndroidManifest.xml` is required by Capacitor's WebView, which loads local assets over `http://localhost`; removing it causes a blank screen.
-- Only a debug-signed APK is provided. For app-store release, generate a release keystore, configure signing in `android/app/build.gradle`, and build the release variant.
+- `gradle-wrapper.properties` 指向官方 Gradle 8.11.1 发行版。离线环境下可预先下载 zip，并把 `distributionUrl` 临时改为本地 `file:///` 地址。
+- `gradle.properties` 中设置了 `android.overridePathCheck=true`，使工程在非 ASCII 路径（如中文目录）下也能构建。
+- App 完全离线。`AndroidManifest.xml` 中的 `INTERNET` 权限是 Capacitor WebView 通过 `http://localhost` 加载本地资源所必需的，删除会导致白屏。
+- 本仓库只提供 debug 签名 APK。上架应用商店需自行生成 release 签名并配置 `android/app/build.gradle` 的签名信息。
 
-## Architecture notes
+## 架构说明
 
-The entire app is a single `src/index.html` with inline CSS and JavaScript. State is kept in two `localStorage` keys:
+整个 App 是单个 `src/index.html`，内联 CSS 与 JavaScript。状态保存在两个 `localStorage` 键中：
 
-| Key | Contents |
+| 键 | 内容 |
 | --- | --- |
-| `jizhang_v1` | Records, categories, and learned note-to-category mappings |
-| `jizhang_draft_v1` | In-progress entry form state |
+| `jizhang_v1` | 账目记录、分类、备注到分类的学习映射 |
+| `jizhang_draft_v1` | 未完成的录入草稿 |
 
-`cap sync` copies this file into the Android project as a web asset; the APK is then a thin native wrapper around it.
+`cap sync` 把该文件复制进 Android 工程作为 Web 资源，APK 只是一层轻量的原生外壳。

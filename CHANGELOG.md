@@ -1,47 +1,31 @@
-# Changelog
+# 更新日志
 
-All notable changes to Daily Expense Tracker are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+本项目所有重要变更记录于此，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
-## [0.11] - 2026-12-14
+## [0.1.0] - 2026-12-14
 
-### Changed
-- Updated the in-app version label from `v0.1` to `v0.11` (Settings → About, and the About dialog).
-- Set Android `versionName` to `0.11` and bumped `versionCode` from `1` to `2` so an install-over upgrade is recognized by the system.
-- Renamed the delivered APK to `日常记账_v0.11.apk`.
+首次公开发布。包含开发迭代期间（v0.1 → v0.1.1 → v0.1.2）完成的全部功能。
 
-### Notes
-- Version-metadata-only release. Features and data structures are unchanged from 0.1.2.
+### 新增
+- 记录收入与支出：金额、分类、日期、可选备注。
+- 预设分类（支出 8 项、收入 5 项）与自定义分类：新增、改名、删除；记账时可现场添加新分类并自动选中。
+- 智能归类：内置关键词词库 + 历史学习习惯（记住用户手动选过的「备注 → 分类」映射，优先于内置词库），自动选中后可手动修改。
+- 月度统计：收入/支出/结余汇总、支出构成环形图、分类明细条形图。
+- 收支明细：按日期分组、当日收支小计、单笔编辑与删除。
+- 草稿保留：切换页面、返回、App 重启或进程被回收后自动恢复未完成的录入内容。
+- 数据备份：导出 JSON（完整数据）、导出 CSV、从备份导入恢复、清空所有数据。
+- Capacitor 封装为 Android APK，数据全部存本机，无账号、无后端、离线可用。
 
-## [0.1.2] - 2026-12-14
+### 修复
+- 保存后停留在记账页并提示「录入成功」，可连续录入（不再跳回明细页）。
+- 点击分类或切换收支类型时不再重建表单，已填的金额、备注、日期和输入焦点均保留。
+- 日期不再自动回退为今天。
+- 手动选择的分类不会被自动归类覆盖（除非备注内容发生变化）。
+- 编辑已有记录不会覆盖新记录草稿；清空数据或导入备份时同步清除草稿。
+- 草稿中的分类若已被删除，恢复时自动回退到有效分类。
 
-### Added
-- Draft retention: leaving the entry screen (via tab bar or back arrow) saves the current amount, date, note, category, and transaction type as a draft; returning restores it automatically.
-- Drafts persist in `localStorage` under a separate key, so they survive app restarts and system process kills.
-- Draft validity check: if a saved category was deleted, the draft falls back to the first available category instead of showing "Uncategorized".
+### 说明
+- 本版本为 debug 签名的 APK，可直接安装使用；应用商店上架需另行生成正式签名包。
+- 覆盖安装会保留本机数据；卸载重装、系统清除数据或换机需通过 JSON 备份恢复。
 
-### Fixed
-- Editing an existing record no longer overwrites the draft of a new entry.
-- After saving, the draft is reset to the "ready for next entry" state (amount and note cleared, date and category kept).
-- Clearing all data or importing a JSON backup also clears the draft.
-
-## [0.1.1] - 2026-12-14
-
-### Added
-- Inline "New category" button on the entry screen; a category can be created and selected without leaving the form.
-- Automatic categorization using a built-in keyword dictionary plus learned mappings from past manual choices. Suggestions can be overridden manually, and manual choices are remembered.
-
-### Fixed
-- Saving no longer navigates back to the list; it stays on the entry screen with an "Entry saved" message.
-- Tapping a category or switching transaction type no longer rebuilds the form, so typed amount, note, and date are preserved along with input focus.
-- Date no longer resets to today when interacting with the form.
-
-## [0.1] - 2026-12-13
-
-### Added
-- Initial release: record income and expenses, preset and custom categories, monthly totals and balance, category breakdown charts, transaction list with edit and delete, JSON/CSV export and import.
-- Packaged as an Android APK with Capacitor; data stored locally with no login or backend.
-
-[0.11]: releases/日常记账_v0.11.apk
-[0.1.2]: releases/日常记账_v0.11.apk
-[0.1.1]: releases/日常记账_v0.11.apk
-[0.1]: releases/日常记账_v0.11.apk
+[0.1.0]: releases/日常记账_v0.1.0.apk
